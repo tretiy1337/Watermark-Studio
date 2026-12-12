@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<title>Watermark Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0e13;--panel:#171922;--panel2:#20232e;--line:#303442;--muted:#9298aa;--text:#f4f5fb;--accent:#a6f36b;--accent2:#c7ffa0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% -10%,#293044 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#252936;color:var(--text);transition:.18s}button:hover{border-color:#697187;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:var(--accent);color:#141912;border-color:var(--accent);font-weight:750}.danger{border-color:#6e3a43;color:#ffb8c0;background:#311e25}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #ffffff12;background:#11131bd9;backdrop-filter:blur(20px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:800;letter-spacing:-.4px}.logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#d4ffae,#7ecb50);display:grid;place-items:center;color:#14200d;font-weight:950}.brand small{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.4px;margin-left:5px}
+.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.statusdot{width:7px;height:7px;border-radius:50%;background:#a6f36b;display:inline-block;margin-right:6px;box-shadow:0 0 12px #a6f36b}
+main{max-width:1440px;margin:auto;padding:26px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr);gap:22px}
+.left,.right{min-width:0}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.sectionhead h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;margin:0;color:#d9dce8}.hint{font-size:11px;color:var(--muted)}
+.previewcard,.panel{background:linear-gradient(145deg,#1b1e29,#151720);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0003}
+.previewcard{padding:14px}.previewtop{display:flex;justify-content:space-between;align-items:center;padding:2px 3px 13px;color:var(--muted);font-size:11px}.previewtop strong{color:#e7e9f1;font-size:12px}
+.stage{width:100%;aspect-ratio:16/9;background:#00ff00;border-radius:11px;overflow:hidden;position:relative;display:grid;place-items:center}
+#previewText{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font-weight:900;font-size:42px;line-height:1;text-shadow:-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,2px 2px 0 #111,0 3px 5px #111;pointer-events:none}
+.stagefoot{display:flex;justify-content:space-between;align-items:center;padding:13px 3px 1px;color:var(--muted);font-size:11px}
+.transport{display:flex;gap:8px;align-items:center}.transport button{padding:8px 11px;font-size:12px}
+.panel{padding:18px;margin-bottom:14px}.panel h3{margin:0 0 15px;font-size:13px;letter-spacing:.2px}
+.field{margin:0 0 15px}.field:last-child{margin-bottom:0}.labelrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:12px;color:#d9dce8}.value{color:var(--accent2);font-variant-numeric:tabular-nums}
+input[type=text],select{width:100%;border:1px solid var(--line);background:#10121a;color:var(--text);border-radius:10px;padding:10px 11px;outline:none}input:focus,select:focus{border-color:#9acb76}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.colorline{display:flex;gap:9px;align-items:center}.colorline input[type=color]{width:43px;height:38px;border:1px solid var(--line);border-radius:9px;background:#111;padding:3px}
+.upload{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px dashed #555d70;border-radius:10px;padding:11px;color:#dce1ed;background:#11141d;font-size:12px}
+input[type=file]{display:none}.check{display:flex;align-items:center;gap:8px;color:#c7ccda;font-size:12px}.check input{accent-color:var(--accent)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{padding:12px 10px}.exportnote{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+#message{font-size:12px;color:var(--muted);min-height:18px;margin-top:10px}.duration{display:flex;gap:9px;align-items:center}.duration input{flex:1}
+footer{max-width:1440px;margin:0 auto;padding:0 26px 26px;color:#6f7586;font-size:11px}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:18px}.right{display:grid;grid-template-columns:1fr 1fr;gap:12px}.right .sectionhead,.right .exportpanel{grid-column:1/-1}.panel{margin:0}header{padding:0 17px}}
+@media(max-width:600px){main{padding:13px;gap:15px}.right{display:block}.panel{margin-bottom:12px;padding:15px}header{height:58px}.topright .statuslabel{display:none}.previewcard{padding:9px}.stage{border-radius:8px}#previewText{font-size:clamp(20px,7vw,42px)}footer{padding:0 14px 20px}.actions{grid-template-columns:1fr}.sectionhead{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">W</div>Watermark Studio <small>v1.0</small></div>
+ <div class="topright"><span><i class="statusdot"></i><span class="statuslabel">ENGINE READY</span></span><span> TRETIY1337</span></div>
+</header>
+<main>
+ <section class="left">
+  <div class="sectionhead"><h2>Предпросмотр</h2><span class="hint">CHROMA KEY · #00FF00</span></div>
+  <div class="previewcard">
+   <div class="previewtop"><strong>LIVE CANVAS</strong><span id="previewSize">1920 × 1080</span></div>
+   <div class="stage" id="stage"><div id="previewText">tretiy1337</div></div>
+   <div class="stagefoot"><span>Зелёный фон фиксированный</span><div class="transport"><button id="pausePreview">Ⅱ Пауза</button><button id="resetPreview">↺ Сброс</button></div></div>
+  </div>
+  <div class="sectionhead" style="margin-top:22px"><h2>Экспорт</h2><span class="hint">MEDIARECORDER ENGINE</span></div>
+  <div class="panel exportpanel">
+   <div class="grid2">
+    <div class="field"><div class="labelrow">Разрешение</div><select id="resolution"><option value="1920x1080">1920 × 1080 · 16:9</option><option value="1080x1920">1080 × 1920 · 9:16</option><option value="1080x1080">1080 × 1080 · 1:1</option><option value="1280x720">1280 × 720 · 16:9</option><option value="720x720">720 × 720 · 1:1</option></select></div>
+    <div class="field"><div class="labelrow">FPS</div><select id="fps"><option>30</option><option>60</option></select></div>
+   </div>
+   <div class="field"><div class="labelrow">Длительность <span class="value" id="durationValue">10 сек.</span></div><input id="duration" type="range" min="1" max="60" value="10"></div>
+   <div class="field"><div class="labelrow">Формат</div><select id="format"><option value="webm">WebM · рекомендуемый</option><option value="mp4">MP4 · если поддерживается</option></select></div>
+   <div class="actions"><button class="primary" id="recordBtn">● Записать видео</button><button id="stopBtn" class="danger" disabled>■ Остановить</button></div>
+   <div id="message">Готово к записи. Запись начнётся с текущей конфигурацией.</div>
+   <p class="exportnote">Видео формируется покадрово на Canvas. Если MP4 не поддерживается браузером, выбери WebM. Для стабильной записи используй актуальный Chrome, Edge или Firefox.</p>
+  </div>
+ </section>
+ <aside class="right">
+  <div class="sectionhead"><h2>Настройки водяного знака</h2><span class="hint">DESIGN</span></div>
+  <div class="panel">
+   <h3>Текст и шрифт</h3>
+   <div class="field"><div class="labelrow">Текст</div><input id="watermark" type="text" maxlength="80" value="tretiy1337" placeholder="Твой водяной знак"></div>
+   <div class="field"><div class="labelrow">Шрифт</div><select id="font"><option value="Arial Black">Arial Black</option><option value="Impact">Impact</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option><option value="Georgia">Georgia</option><option value="Trebuchet MS">Trebuchet MS</option><option value="system-ui">System UI</option><option value="custom">Загруженный шрифт</option></select></div>
+   <label class="upload" for="fontFile">＋ Загрузить TTF / OTF</label><input id="fontFile" type="file" accept=".ttf,.otf,font/ttf,font/otf">
+   <div id="fontStatus" class="hint" style="margin-top:7px">Можно загрузить собственный файл шрифта.</div>
+  </div>
+  <div class="panel">
+   <h3>Внешний вид</h3>
+   <div class="field"><div class="labelrow">Размер <span class="value" id="sizeValue">64 px</span></div><input id="size" type="range" min="18" max="180" value="64"></div>
+   <div class="grid2">
+    <div class="field"><div class="labelrow">Цвет текста</div><div class="colorline"><input id="color" type="color" value="#ffffff"><span class="hint" id="colorHex">#FFFFFF</span></div></div>
+    <div class="field"><div class="labelrow">Обводка</div><div class="colorline"><input id="outline" type="color" value="#111111"><span class="hint" id="outlineHex">#111111</span></div></div>
+   </div>
+   <div class="field"><div class="labelrow">Толщина обводки <span class="value" id="strokeValue">3 px</span></div><input id="stroke" type="range" min="0" max="12" value="3"></div>
+   <label class="check"><input id="bold" type="checkbox" checked> Жирный шрифт</label>
+  </div>
+  <div class="panel">
+   <h3>Анимация</h3>
+   <div class="field"><div class="labelrow">Стиль движения</div><select id="motion"><option value="dvd">DVD Bounce · отскоки от стен</option><option value="soft">Soft Bounce · мягкие отскоки</option><option value="float">Float · плавное плавание</option></select></div>
+   <div class="field"><div class="labelrow">Скорость <span class="value" id="speedValue">1.0×</span></div><input id="speed" type="range" min="1" max="30" value="10"></div>
+   <div class="field"><div class="labelrow">Размер видео</div><select id="aspect"><option value="16/9">16:9 · широкое</option><option value="9/16">9:16 · вертикальное</option><option value="1/1">1:1 · квадрат</option><option value="4/3">4:3 · классическое</option><option value="5/5">5:5 · квадратное</option></select></div>
+  </div>
+ </aside>
+</main>
+<footer>Watermark Studio · First release · Built with Canvas 2D and the reusable TRETIY1337 recording engine.</footer>
+<script type="module">
+import {recordCanvas,downloadRecording} from "./video-recording-engine.js";
+const $=id=>document.getElementById(id);
+const state={x:.5,y:.5,vx:1,vy:.73,last:performance.now(),paused:false,customFont:null,fontUrl:null,raf:0,recording:false,abort:null};
+const stage=$("stage"), preview=$("previewText");
+function settings(){return {text:$("watermark").value||" ",font:$("font").value==="custom"?(state.customFont||"Arial Black"):$("font").value,size:+$("size").value,color:$("color").value,outline:$("outline").value,stroke:+$("stroke").value,bold:$("bold").checked,motion:$("motion").value,speed:+$("speed").value/10,aspect:$("aspect").value}}
+function measure(ctx,s){ctx.font=`${s.bold?"900":"500"} ${s.size}px "${s.font}"`;const m=ctx.measureText(s.text);return {w:Math.max(1,m.width+s.stroke*2),h:s.size*1.25+s.stroke*2}}
+function paint(ctx,w,h,s,x,y,scale=1){const f=s.size*scale;ctx.save();ctx.font=`${s.bold?"900":"500"} ${f}px "${s.font}"`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";ctx.lineWidth=s.stroke*scale*2;ctx.strokeStyle=s.outline;ctx.fillStyle=s.color;if(s.stroke>0)ctx.strokeText(s.text,x,y);ctx.fillText(s.text,x,y);ctx.restore()}
+function dimensions(){const [w,h]=$("resolution").value.split("x").map(Number);return [w,h]}
+function move(dt,s,w,h,ctx){const m=measure(ctx,s),maxX=Math.max(0,w/2-m.w/2),maxY=Math.max(0,h/2-m.h/2);const speed=s.speed*(s.motion==="soft"?.72:1);if(s.motion==="float"){state.x=.5+Math.sin(performance.now()/1800*speed)*.31;state.y=.5+Math.cos(performance.now()/2300*speed)*.28;return}
+ state.x+=state.vx*speed*dt/1000*.34;state.y+=state.vy*speed*dt/1000*.34;
+ if(state.x<0||state.x>1){state.x=Math.max(0,Math.min(1,state.x));state.vx*=-1}
+ if(state.y<0||state.y>1){state.y=Math.max(0,Math.min(1,state.y));state.vy*=-1}
+}
+function drawPreview(now){const s=settings(),dt=Math.min(50,now-state.last);state.last=now;if(!state.paused){const fake=document.createElement("canvas").getContext("2d");move(dt,s,1000,562.5,fake)}
+ preview.textContent=s.text;preview.style.fontFamily=`"${s.font}",Arial,sans-serif`;preview.style.fontSize=`${Math.max(12,s.size/1920*stage.clientWidth)}px`;preview.style.fontWeight=s.bold?"900":"500";preview.style.color=s.color;preview.style.webkitTextStroke=`${Math.max(0,s.stroke/1920*stage.clientWidth)}px ${s.outline}`;preview.style.textShadow="none";preview.style.left=`${state.x*100}%`;preview.style.top=`${state.y*100}%`;preview.style.transform="translate(-50%,-50%)";
+ $("previewSize").textContent=$("resolution").value.replace("x"," × ");if(!state.paused)state.raf=requestAnimationFrame(drawPreview)}
+function updateLabels(){ $("sizeValue").textContent=$("size").value+" px";$("strokeValue").textContent=$("stroke").value+" px";$("speedValue").textContent=(+$("speed").value/10).toFixed(1)+"×";$("durationValue").textContent=$("duration").value+" сек.";$("colorHex").textContent=$("color").value.toUpperCase();$("outlineHex").textContent=$("outline").value.toUpperCase();stage.style.aspectRatio=$("aspect").value}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",()=>{updateLabels();if(el.id==="resolution")$("previewSize").textContent=el.value.replace("x"," × ")}));
+$("fontFile").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;if(state.fontUrl)URL.revokeObjectURL(state.fontUrl);state.fontUrl=URL.createObjectURL(file);const family="WatermarkCustom";try{const face=new FontFace(family,`url(${state.fontUrl})`);await face.load();document.fonts.add(face);state.customFont=family;$("font").value="custom";$("fontStatus").textContent="Загружен: "+file.name;updateLabels()}catch(err){$("fontStatus").textContent="Не удалось загрузить шрифт: "+err.message}});
+$("pausePreview").onclick=()=>{state.paused=!state.paused;$("pausePreview").textContent=state.paused?"▶ Продолжить":"Ⅱ Пауза";if(!state.paused){state.last=performance.now();state.raf=requestAnimationFrame(drawPreview)}else cancelAnimationFrame(state.raf)};
+$("resetPreview").onclick=()=>{state.x=.5;state.y=.5;state.vx=1;state.vy=.73};
+$("resolution").addEventListener("change",()=>{$("previewSize").textContent=$("resolution").value.replace("x"," × ")});
+function renderFrame(canvas,ctx,s,w,h){ctx.fillStyle="#00FF00";ctx.fillRect(0,0,w,h);const m=measure(ctx,s);const px=Math.max(m.w/2,Math.min(w-m.w/2,state.x*w)),py=Math.max(m.h/2,Math.min(h-m.h/2,state.y*h));paint(ctx,w,h,s,px,py)}
+let recordingTimer=null;
+$("recordBtn").onclick=async()=>{if(state.recording)return;const [w,h]=dimensions(),fps=+$("fps").value,duration=+$("duration").value,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");const s=settings();state.recording=true;state.abort=new AbortController();$("recordBtn").disabled=true;$("stopBtn").disabled=false;$("message").textContent="Подготовка записи…";const start=performance.now();state.x=.5;state.y=.5;state.vx=1;state.vy=.73;
+ try{const blob=await recordCanvas(canvas,{format:$("format").value,fps,videoBitsPerSecond:10_000_000,signal:state.abort.signal,onState:v=>$("message").textContent=({preparing:"Подготовка…",recording:"Идёт запись…",complete:"Видео готово.",error:"Ошибка записи."})[v]||v,render:async({signal,waitForFrame})=>{let previous=performance.now();while(performance.now()-start<duration*1000){if(signal?.aborted)throw signal.reason;const now=performance.now(),dt=Math.min(50,now-previous);previous=now;move(dt,s,w,h,ctx);renderFrame(canvas,ctx,s,w,h);await waitForFrame(signal,1000/fps)}}});const ext=blob.type.includes("mp4")?"mp4":"webm";downloadRecording(blob,`watermark-studio-${Date.now()}.${ext}`);$("message").textContent=`Готово. Файл ${ext.toUpperCase()} скачивается.`}
+ catch(err){$("message").textContent=err.name==="AbortError"?"Запись остановлена.":"Ошибка: "+err.message}
+ finally{state.recording=false;state.abort=null;$("recordBtn").disabled=false;$("stopBtn").disabled=true}};
+$("stopBtn").onclick=()=>state.abort?.abort();
+updateLabels();drawPreview(performance.now());
+</script>
+</body>
+</html>
